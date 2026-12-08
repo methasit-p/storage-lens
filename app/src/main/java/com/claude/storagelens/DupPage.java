@@ -83,7 +83,8 @@ final class DupPage extends Page {
         minBtn.setOnClickListener(v -> chooseMin());
         btns.addView(minBtn, Ui.wrap());
         View spacer = new View(a);
-        btns.addView(spacer, Ui.weight());
+        // Height 0: a bare View with WRAP_CONTENT would grow to fill the whole screen.
+        btns.addView(spacer, new LinearLayout.LayoutParams(0, 0, 1f));
         findBtn = Ui.button(a, "Find duplicates", true);
         findBtn.setOnClickListener(v -> find());
         btns.addView(findBtn, Ui.wrap());
